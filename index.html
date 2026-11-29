@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cema Pudins Artesanais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday occasion: warm, appetising, a small family kitchen
+   IDEA the caramel pour: honey ground, label-orange stamp, glass-cup menu card
+   PICTURE the glass cup with the Cema label, caramel falling into it
+   COLOUR honey ground, deep caramel ink, label orange accent, WhatsApp green for ordering only
+   TYPE Fraunces display + Nunito Sans text
+   LAYOUT laptop: title in the quiet left of the honey scene, cup right; phone: title, cup, button */
+:root{color-scheme:light dark;
+--honey:light-dark(#f4d29d,#2a1a0e);
+--bg:light-dark(#fffaf2,#1b120b);
+--card:light-dark(#ffffff,#26190f);
+--ink:light-dark(#3a1d0c,#f8e8d2);
+--soft:light-dark(#6e4a32,#d8bea0);
+--line:light-dark(#ecd9bf,#3f2a1a);
+--caramel:light-dark(#c4560f,#ff9a4d);
+--stamp:#e8742a;
+--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1}
+.brand small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.links{display:flex;gap:22px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 16px/1 "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{background:#f4d29d;color:#3a1d0c;padding:0 max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px}
+.hero .txt{padding:clamp(40px,7vw,96px) 0;display:grid;gap:22px}
+.hero p{font-size:19px;max-width:30em;color:#5b3519}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{background:#3a1d0c;color:#fff7ea}
+.hero .btn.ghost{background:transparent;color:#3a1d0c;box-shadow:inset 0 0 0 2px #3a1d0c}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;font-weight:700;color:#5b3519}
+.facts span{white-space:nowrap}
+.photo{align-self:stretch;position:relative;min-height:420px;background:#f4d29d}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)}
+@media(prefers-reduced-motion:no-preference){.photo img{animation:drop 1.2s ease-out both}@keyframes drop{from{opacity:0;transform:translateY(-18px)}}}
+/* menu */
+.head{display:grid;gap:10px;margin-bottom:32px;max-width:40em;align-content:start}
+.head p{color:var(--soft)}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.item .art{background:var(--honey);aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
+.item .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item .art svg{width:62%;height:auto}
+.item .body{padding:20px 22px 22px;display:grid;gap:10px;flex:1;align-content:start}
+.tag{justify-self:start;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--stamp) 16%,transparent);color:var(--caramel)}
+.price{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;white-space:nowrap}
+.price small{font:600 14px "Nunito Sans",sans-serif;color:var(--soft)}
+.item p{color:var(--soft);font-size:16px}
+.note{margin-top:22px;display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:16px;background:var(--honey);font-weight:700}
+.note svg{flex:none}
+/* order */
+.order{background:var(--honey)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:first-of-type{padding-top:0}
+.row b{display:block}
+.row span{color:var(--soft);font-size:15px}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px}
+.step button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:800 22px/1 sans-serif;cursor:pointer;border-radius:999px}
+.step button:hover{background:var(--honey)}
+.step output{width:42px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.fields .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:15px;font-weight:700}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.sum{position:sticky;top:90px;display:grid;gap:16px}
+.lines{display:grid;gap:8px;font-size:16px}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines div span:last-child{white-space:nowrap;flex:none}
+.lines .empty{color:var(--soft)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:14px}
+.total strong{font-family:Fraunces,Georgia,serif;font-size:36px;white-space:nowrap}
+.small{font-size:14px;color:var(--soft)}
+.err{color:#c62828;font-weight:700;font-size:15px;min-height:1em}
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.how div{display:grid;gap:10px;align-content:start}
+.how i{width:52px;height:52px;border-radius:50%;background:var(--stamp);color:#fff;display:grid;place-items:center;font:800 22px Fraunces,serif;font-style:normal}
+.how p{color:var(--soft);font-size:16px}
+/* story */
+.story{background:#3a1d0c;color:#fbead2}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.story p{font-size:18px;color:#e8cfae;margin-top:14px}
+.item .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,29,12,0) 55%,rgba(58,29,12,.28)),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(58,29,12,.18));pointer-events:none}
+.item .art img{transition:transform .6s ease}
+@media(hover:hover){.item:hover .art img{transform:scale(1.04)}}
+.shot{position:relative;align-self:stretch;min-height:360px;border-radius:24px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 55%}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,29,12,0) 55%,#3a1d0c),linear-gradient(0deg,rgba(58,29,12,.45),rgba(58,29,12,0) 40%)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:800;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--caramel)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--soft)}
+/* cta + footer */
+.cta{background:var(--stamp);color:#fff;text-align:left}
+.cta .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.cta .btn{background:#fff;color:#3a1d0c}
+footer{background:#2a140a;color:#e8cfae;padding:40px max(5vw,16px) 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
+.float{position:fixed;right:16px;bottom:16px;z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:900px){.links{display:none}.menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.menu .item:last-child{grid-column:1/-1}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.ogrid{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:640px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+.hero .txt{padding:36px 0 8px}
+.photo{min-height:380px;margin:0 calc(-1*max(5vw,16px))}
+.photo img{-webkit-mask:linear-gradient(180deg,transparent,#000 12%);mask:linear-gradient(180deg,transparent,#000 12%)}
+.menu,.story .wrap,.faq{grid-template-columns:minmax(0,1fr)}
+.menu .item:last-child{grid-column:auto}
+.fields{grid-template-columns:minmax(0,1fr)}
+.brand b{font-size:19px}
+.shot{min-height:260px}.shot::after{background:linear-gradient(0deg,#3a1d0c,rgba(58,29,12,0) 45%)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#e8742a"/>
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#fff6ea" stroke-width="3"/>
+      <path d="M33 60 L37 42 Q50 37 63 42 L67 60 Q50 65 33 60Z" fill="#fff6ea"/>
+      <path d="M37 42 Q50 37 63 42 L64.5 48 Q61 52 58 47 Q55 53 51 47 Q47 53 43 47 Q40 52 35.6 48Z" fill="#7a3510"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#topo"><svg width="44" height="44"><use href="#logo"/></svg><span><b>Cema</b><small>Pudins Artesanais</small></span></a>
+    <div class="links"><a href="#cardapio">Cardápio</a><a href="#pedido">Pedido</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+    <a class="btn sm" href="#pedido">Encomendar</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Pudim de leite condensado feito em casa, do jeito que deve ser</h1>
+      <p>Calda de caramelo no ponto, textura lisinha e lembrancinhas personalizadas para a sua festa. Feito por encomenda em Uberlândia.</p>
+      <div class="ctas">
+        <a class="btn" href="#pedido">Montar meu pedido</a>
+        <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+      <div class="facts"><span>Encomendas com 48 h</span><span>Uberlândia – MG</span><span>Pedido pelo WhatsApp</span></div>
+    </div>
+    <div class="photo"><img src="pudim-copo.jpg" alt="Pudim no copo de vidro com etiqueta Cema Pudins Artesanais e calda de caramelo escorrendo"></div>
+  </div>
+</header>
+
+<section class="band" id="cardapio">
+  <div class="wrap">
+    <div class="head"><h2>Cardápio</h2><p>Escolha o formato que combina com a ocasião. Todos com a mesma receita caseira.</p></div>
+    <div class="menu">
+      <article class="item">
+        <div class="art"><img src="pudim-copo.jpg" alt="Pudim no copo de vidro personalizado" style="object-position:50% 78%;transform:scale(1.25);transform-origin:52% 70%"></div>
+        <div class="body">
+          <span class="tag">Festas e lembrancinhas</span>
+          <h3>Pudim no copo de vidro</h3>
+          <p>Aceitamos encomendas personalizadas para aniversários, confraternizações, batizados, casamentos e eventos em geral.</p>
+          <p>Copo de vidro americano, cerca de 80 ml, com tampa e etiqueta personalizada com nome ou logo.</p>
+          <div class="price">R$ 13 <small>a unidade</small></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><img src="pudim-calda.jpg" alt="Fatia de pudim recebendo calda de caramelo" style="object-position:50% 62%"></div>
+        <div class="body">
+          <span class="tag">Mais pedido em festas</span>
+          <h3>Mini pudim</h3>
+          <p>Potinho individual com tampa, ideal para lembrancinha ou mesa de doces.</p>
+          <div class="price">R$ 6 <small>80 ml</small> · R$ 8 <small>120 ml</small></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="art"><img src="pudim-grande.jpg" alt="Pudim grande de leite condensado com calda de caramelo" style="object-position:50% 55%"></div>
+        <div class="body">
+          <span class="tag">Para a família</span>
+          <h3>Pudim grande</h3>
+          <p>500 g de pudim inteiro para dividir na sobremesa de domingo.</p>
+          <div class="price">R$ 35 <small>500 g</small></div>
+        </div>
+      </article>
+    </div>
+    <div class="note"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2" fill="currentColor"/><circle cx="17" cy="17.5" r="2" fill="currentColor"/></svg>Entrega: consultar taxa de entrega.</div>
+  </div>
+</section>
+
+<section class="band order" id="pedido">
+  <div class="wrap">
+    <div class="head"><h2>Monte seu pedido</h2><p>Os botões + e − somam de 5 em 5 nos pudins de festa. Escolha as quantidades, preencha os dados e envie direto pelo WhatsApp. A confirmação final é feita por lá.</p></div>
+    <div class="ogrid">
+      <form class="panel" id="form" novalidate>
+        <div id="items"></div>
+        <div class="fields">
+          <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+          <label>Data da entrega ou retirada<input id="data" type="date"></label>
+          <label>Bairro<input id="bairro" placeholder="Ex.: Santa Mônica"></label>
+          <label>Nome ou logo na etiqueta<input id="etiqueta" placeholder="Só para o copo de vidro"></label>
+          <label class="full">Observações<textarea id="obs" placeholder="Tema da festa, horário, retirada ou entrega…"></textarea></label>
+        </div>
+      </form>
+      <aside class="panel sum" aria-live="polite">
+        <h3>Resumo</h3>
+        <div class="lines" id="lines"></div>
+        <div class="total"><span>Total estimado</span><strong id="total">R$ 0,00</strong></div>
+        <p class="small">Entrega: consultar taxa de entrega. Pagamento combinado pelo WhatsApp.</p>
+        <p class="err" id="err"></p>
+        <button class="btn wa" id="send" type="button"><svg width="22" height="22"><use href="#wa"/></svg>Enviar pedido no WhatsApp</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <div class="head"><h2>Como funciona</h2></div>
+    <div class="how">
+      <div><i>1</i><h3>Escolha</h3><p>Selecione os pudins e as quantidades no cardápio.</p></div>
+      <div><i>2</i><h3>Envie</h3><p>O pedido vai pronto para o WhatsApp, com data e detalhes.</p></div>
+      <div><i>3</i><h3>Confirme</h3><p>Combinamos valor final, pagamento e taxa de entrega.</p></div>
+      <div><i>4</i><h3>Receba</h3><p>Pudim fresquinho na data marcada, com 48 h de antecedência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band story">
+  <div class="wrap">
+    <div class="shot"><img src="pudim-fatia.jpg" alt="Pudim de leite condensado servido em fatia com calda"></div>
+    <div>
+      <h2>Nossa essência</h2>
+      <p>A Cema nasceu na cozinha de casa, com a receita de pudim que sempre fez sucesso na família. Cada pudim é feito por encomenda, em pequenas fornadas, com leite condensado, ovos e calda de caramelo preparada na hora.</p>
+      <p>O sabor é o de sempre. A apresentação é pensada para a sua festa, do potinho simples ao copo de vidro com etiqueta personalizada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="wrap faq">
+    <div class="head"><h2>Dúvidas frequentes</h2><p>Não encontrou o que procura? Chame no WhatsApp.</p></div>
+    <div>
+      <details open><summary>Com quanto tempo preciso encomendar?</summary><p>Pedimos 48 horas de antecedência. Para festas com muitas unidades, quanto antes melhor.</p></details>
+      <details><summary>Vocês entregam?</summary><p>Sim, em Uberlândia. Consulte a taxa de entrega para o seu bairro pelo WhatsApp.</p></details>
+      <details><summary>Como funciona a personalização do copo?</summary><p>Você envia o nome, a data ou o logo, e a etiqueta é feita para o seu evento. O valor final é confirmado pelo WhatsApp conforme a quantidade.</p></details>
+      <details><summary>Como devo conservar o pudim?</summary><p>Mantenha na geladeira, sempre tampado. Consuma em até 5 dias.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Pagamento e horário de entrega ou retirada são combinados diretamente pelo WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>Tem festa chegando?</h2>
+    <a class="btn" href="#pedido">Fazer minha encomenda</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Cema Pudins Artesanais</b><br>Feito por encomenda em Uberlândia – MG</div>
+    <div>Encomendas pelo WhatsApp<br>Entrega: consultar taxa de entrega</div>
+  </div>
+</footer>
+
+<a class="float" id="floatwa" href="#pedido" aria-label="Pedir pelo WhatsApp"><svg width="32" height="32"><use href="#wa"/></svg></a>
+
+<script>
+{
+const WHATS = ""; // número com DDI e DDD, ex.: 5534999999999
+const products = [
+  {id:"copo", name:"Pudim no copo de vidro", note:"personalizado, 80 ml", price:13},
+  {id:"mini80", name:"Mini pudim", note:"80 ml", price:6},
+  {id:"mini120", name:"Mini pudim", note:"120 ml", price:8},
+  {id:"grande", name:"Pudim grande", note:"500 g", price:35}
+];
+const qty = {};
+products.forEach(p => qty[p.id] = 0);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $ = id => document.getElementById(id);
+
+$("items").innerHTML = products.map(p =>
+  `<div class="row"><div><b>${p.name}</b><span>${p.note} · ${brl(p.price)}</span></div>
+   <div class="step"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Menos ${p.name} ${p.note}">−</button><output id="q-${p.id}">0</output><button type="button" data-id="${p.id}" data-d="1" aria-label="Mais ${p.name} ${p.note}">+</button></div></div>`
+).join("");
+
+$("items").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  const id = b.dataset.id;
+  const step = id === "grande" ? 1 : 5;
+  qty[id] = Math.max(0, qty[id] + Number(b.dataset.d) * step);
+  render();
+});
+
+function render(){
+  let total = 0;
+  const rows = products.filter(p => qty[p.id] > 0).map(p => {
+    $("q-"+p.id).textContent = qty[p.id];
+    const sub = qty[p.id] * p.price; total += sub;
+    return `<div><span>${qty[p.id]}× ${p.name} (${p.note})</span><span>${brl(sub)}</span></div>`;
+  });
+  products.filter(p => qty[p.id] === 0).forEach(p => $("q-"+p.id).textContent = 0);
+  $("lines").innerHTML = rows.length ? rows.join("") : `<div class="empty">Nenhum item ainda. Use o + ao lado de cada pudim.</div>`;
+  $("total").textContent = brl(total);
+  $("err").textContent = "";
+  return total;
+}
+
+const min = new Date(Date.now() + 48*3600*1000);
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("data").min = iso(min);
+
+$("send").addEventListener("click", () => {
+  const total = render();
+  if (!total) { $("err").textContent = "Escolha pelo menos um pudim."; return; }
+  const d = $("data").value;
+  if (d && d < $("data").min) { $("err").textContent = "Precisamos de 48 h de antecedência. Escolha outra data."; return; }
+  const lines = products.filter(p => qty[p.id] > 0).map(p => `• ${qty[p.id]}x ${p.name} (${p.note}) – ${brl(qty[p.id]*p.price)}`);
+  const f = (label, id) => $(id).value.trim() ? `${label}: ${$(id).value.trim()}` : null;
+  const data = d ? `Data: ${d.split("-").reverse().join("/")}` : null;
+  const msg = ["Olá, Cema! Quero fazer um pedido:", "", ...lines, "", `Total estimado: ${brl(total)}`, f("Nome","nome"), data, f("Bairro","bairro"), f("Etiqueta","etiqueta"), f("Obs.","obs"), "", "Gostaria de consultar a taxa de entrega."].filter(x => x !== null).join("\n");
+  const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+});
+
+// exemplo inicial para apresentação
+qty.copo = 30; qty.mini80 = 20;
+render();
+}
+</script>
+</body>
+</html>

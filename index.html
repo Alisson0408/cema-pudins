@@ -57,12 +57,29 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .hero p{font-size:19px;max-width:30em;color:#5b3519}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn{background:#3a1d0c;color:#fff7ea}
+.hero .btn.wa{background:var(--wa);color:#fff}
 .hero .btn.ghost{background:transparent;color:#3a1d0c;box-shadow:inset 0 0 0 2px #3a1d0c}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;font-weight:700;color:#5b3519}
 .facts span{white-space:nowrap}
 .photo{align-self:stretch;position:relative;min-height:420px;background:#f4d29d}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)}
 @media(prefers-reduced-motion:no-preference){.photo img{animation:drop 1.2s ease-out both}@keyframes drop{from{opacity:0;transform:translateY(-18px)}}}
+.topbar{background:#3a1d0c;color:#fbead2;text-align:center;font-size:14px;font-weight:700;padding:9px 16px}
+.topbar a{color:#ffd9a8}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.perk{display:grid;gap:8px;align-content:start}
+.perk svg{width:44px;height:44px;color:var(--caramel)}
+.perk p{color:var(--soft);font-size:16px}
+.perksband{background:var(--card);border-bottom:1px solid var(--line)}
+.item .buy{margin-top:auto;padding-top:6px}
+.item .buy .btn{width:100%}
+.occ{background:var(--stamp);color:#fff}
+.occ .wrap{display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:10px 18px;border-radius:999px;font-weight:800}
+.occ p{max-width:44em;color:#fff3e6}
+.cta p{color:#fff3e6;margin-top:8px}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* menu */
 .head{display:grid;gap:10px;margin-bottom:32px;max-width:40em;align-content:start}
 .head p{color:var(--soft)}
@@ -71,7 +88,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .item .art{background:var(--honey);aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
 .item .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item .art svg{width:62%;height:auto}
-.item .body{padding:20px 22px 22px;display:grid;gap:10px;flex:1;align-content:start}
+.item .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item .tag{align-self:flex-start}
 .tag{justify-self:start;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--stamp) 16%,transparent);color:var(--caramel)}
 .price{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;white-space:nowrap}
 .price small{font:600 14px "Nunito Sans",sans-serif;color:var(--soft)}
@@ -164,32 +182,43 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
   </defs>
 </svg>
 
+<div class="topbar">Festas de fim de ano chegando: reserve sua data com antecedência. <a href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+
 <nav>
   <div class="wrap">
     <a class="brand" href="#topo"><svg width="44" height="44"><use href="#logo"/></svg><span><b>Cema</b><small>Pudins Artesanais</small></span></a>
-    <div class="links"><a href="#cardapio">Cardápio</a><a href="#pedido">Pedido</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
-    <a class="btn sm" href="#pedido">Encomendar</a>
+    <div class="links"><a href="#produtos">Produtos</a><a href="#ocasioes">Ocasiões</a><a href="#pedido">Pedido</a><a href="#duvidas">Dúvidas</a></div>
+    <a class="btn sm" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener">Encomendar</a>
   </div>
 </nav>
 
 <header class="hero" id="topo">
   <div class="wrap">
     <div class="txt">
-      <h1>Pudim de leite condensado feito em casa, do jeito que deve ser</h1>
-      <p>Calda de caramelo no ponto, textura lisinha e lembrancinhas personalizadas para a sua festa. Feito por encomenda em Uberlândia.</p>
+      <h1>O pudim que vira assunto na sua festa</h1>
+      <p>Pudim de leite condensado caseiro, com calda de caramelo no ponto, servido no copinho de vidro com o nome ou o logo do seu evento. Feito por encomenda em Uberlândia.</p>
       <div class="ctas">
-        <a class="btn" href="#pedido">Montar meu pedido</a>
-        <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+        <a class="btn wa" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener"><svg width="22" height="22"><use href="#wa"/></svg>Pedir no WhatsApp</a>
+        <a class="btn ghost" href="#produtos">Ver preços</a>
       </div>
-      <div class="facts"><span>Encomendas com 48 h</span><span>Uberlândia – MG</span><span>Pedido pelo WhatsApp</span></div>
+      <div class="facts"><span>A partir de R$ 6</span><span>Encomendas com 48 h</span><span>Uberlândia – MG</span></div>
     </div>
     <div class="photo"><img src="pudim-copo.jpg" alt="Pudim no copo de vidro com etiqueta Cema Pudins Artesanais e calda de caramelo escorrendo"></div>
   </div>
 </header>
 
-<section class="band" id="cardapio">
+<section class="band perksband" aria-label="Por que escolher a Cema">
+  <div class="wrap perks">
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v2a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><h3>Receita de família</h3><p>Leite condensado, ovos e calda de caramelo feita na hora. Nada de mistura pronta.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h3>Com a cara do seu evento</h3><p>Etiqueta com nome, data ou logo no copo de vidro. Lembrancinha que o convidado leva para casa.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Feito para a sua data</h3><p>Produzido por encomenda, em pequenas fornadas. Chega fresquinho no dia combinado.</p></div>
+    <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg><h3>Pedido em 2 minutos</h3><p>Escolha, monte o pedido aqui e envie pelo WhatsApp. A gente confirma tudo por lá.</p></div>
+  </div>
+</section>
+
+<section class="band" id="produtos">
   <div class="wrap">
-    <div class="head"><h2>Cardápio</h2><p>Escolha o formato que combina com a ocasião. Todos com a mesma receita caseira.</p></div>
+    <div class="head"><h2>Escolha o seu pudim</h2><p>Três formatos, a mesma receita caseira. Toque em "Quero este" e fale direto com a Cema.</p></div>
     <div class="menu">
       <article class="item">
         <div class="art"><img src="pudim-copo.jpg" alt="Pudim no copo de vidro personalizado" style="object-position:50% 78%;transform:scale(1.25);transform-origin:52% 70%"></div>
@@ -199,15 +228,17 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
           <p>Aceitamos encomendas personalizadas para aniversários, confraternizações, batizados, casamentos e eventos em geral.</p>
           <p>Copo de vidro americano, cerca de 80 ml, com tampa e etiqueta personalizada com nome ou logo.</p>
           <div class="price">R$ 13 <small>a unidade</small></div>
+          <div class="buy"><a class="btn wa" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Quero%20or%C3%A7amento%20do%20pudim%20no%20copo%20de%20vidro%20personalizado%20%28R%24%2013%20a%20unidade%29." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Quero este</a></div>
         </div>
       </article>
       <article class="item">
         <div class="art"><img src="pudim-calda.jpg" alt="Fatia de pudim recebendo calda de caramelo" style="object-position:50% 62%"></div>
         <div class="body">
-          <span class="tag">Mais pedido em festas</span>
+          <span class="tag">Mesa de doces</span>
           <h3>Mini pudim</h3>
           <p>Potinho individual com tampa, ideal para lembrancinha ou mesa de doces.</p>
           <div class="price">R$ 6 <small>80 ml</small> · R$ 8 <small>120 ml</small></div>
+          <div class="buy"><a class="btn wa" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Quero%20encomendar%20mini%20pudins." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Quero este</a></div>
         </div>
       </article>
       <article class="item">
@@ -217,6 +248,7 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
           <h3>Pudim grande</h3>
           <p>500 g de pudim inteiro para dividir na sobremesa de domingo.</p>
           <div class="price">R$ 35 <small>500 g</small></div>
+          <div class="buy"><a class="btn wa" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Quero%20encomendar%20um%20pudim%20grande%20de%20500%20g%20%28R%24%2035%29." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#wa"/></svg>Quero este</a></div>
         </div>
       </article>
     </div>
@@ -224,9 +256,18 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
   </div>
 </section>
 
+
+<section class="band occ" id="ocasioes">
+  <div class="wrap">
+    <h2>Perfeito para qualquer comemoração</h2>
+    <div class="chips"><span>Aniversários</span><span>Confraternizações</span><span>Batizados</span><span>Casamentos</span><span>Eventos em geral</span></div>
+    <p>Aceitamos encomendas personalizadas para aniversários, confraternizações, batizados, casamentos e eventos em geral. Conte o tema e a quantidade que a Cema monta o pedido com você.</p>
+  </div>
+</section>
+
 <section class="band order" id="pedido">
   <div class="wrap">
-    <div class="head"><h2>Monte seu pedido</h2><p>Os botões + e − somam de 5 em 5 nos pudins de festa. Escolha as quantidades, preencha os dados e envie direto pelo WhatsApp. A confirmação final é feita por lá.</p></div>
+    <div class="head"><h2>Monte seu pedido</h2><p>Veja o valor na hora. Os botões + e − somam de 5 em 5 nos pudins de festa. Preencha os dados e envie direto para o WhatsApp da Cema.</p></div>
     <div class="ogrid">
       <form class="panel" id="form" novalidate>
         <div id="items"></div>
@@ -275,7 +316,7 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
 
 <section class="band" id="duvidas">
   <div class="wrap faq">
-    <div class="head"><h2>Dúvidas frequentes</h2><p>Não encontrou o que procura? Chame no WhatsApp.</p></div>
+    <div class="head"><h2>Dúvidas frequentes</h2><p>Não encontrou o que procura? <a href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener">Chame no WhatsApp</a>.</p></div>
     <div>
       <details open><summary>Com quanto tempo preciso encomendar?</summary><p>Pedimos 48 horas de antecedência. Para festas com muitas unidades, quanto antes melhor.</p></details>
       <details><summary>Vocês entregam?</summary><p>Sim, em Uberlândia. Consulte a taxa de entrega para o seu bairro pelo WhatsApp.</p></details>
@@ -288,23 +329,23 @@ footer b{color:#fff;font-family:Fraunces,serif;font-size:20px}
 
 <section class="band cta">
   <div class="wrap">
-    <h2>Tem festa chegando?</h2>
-    <a class="btn" href="#pedido">Fazer minha encomenda</a>
+    <div><h2>Garanta os pudins da sua festa</h2><p>Encomendas com 48 h de antecedência. Para festas grandes, reserve o quanto antes.</p></div>
+    <a class="btn" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener">Falar com a Cema no WhatsApp</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <div><b>Cema Pudins Artesanais</b><br>Feito por encomenda em Uberlândia – MG</div>
-    <div>Encomendas pelo WhatsApp<br>Entrega: consultar taxa de entrega</div>
+    <div>WhatsApp: <a href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener">(34) 98414-3152</a><br>Entrega: consultar taxa de entrega</div>
   </div>
 </footer>
 
-<a class="float" id="floatwa" href="#pedido" aria-label="Pedir pelo WhatsApp"><svg width="32" height="32"><use href="#wa"/></svg></a>
+<a class="float" id="floatwa" href="https://wa.me/5534984143152?text=Ol%C3%A1%2C%20Cema%21%20Vi%20o%20site%20e%20quero%20encomendar%20pudins." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg width="32" height="32"><use href="#wa"/></svg></a>
 
 <script>
 {
-const WHATS = ""; // número com DDI e DDD, ex.: 5534999999999
+const WHATS = "5534984143152";
 const products = [
   {id:"copo", name:"Pudim no copo de vidro", note:"personalizado, 80 ml", price:13},
   {id:"mini80", name:"Mini pudim", note:"80 ml", price:6},
@@ -361,8 +402,6 @@ $("send").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
 });
 
-// exemplo inicial para apresentação
-qty.copo = 30; qty.mini80 = 20;
 render();
 }
 </script>
